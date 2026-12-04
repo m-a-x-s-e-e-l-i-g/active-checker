@@ -1,0 +1,260 @@
+:root {
+    --paper: #fafaf7;
+    --ink: #202c33;
+    --muted: #52616a;
+    --line: #cdd4d5;
+    --blue: #175fc2;
+    --display: freight-sans-pro, "Segoe UI", sans-serif;
+    --reading: freight-text-pro, Georgia, serif;
+    --gutter: clamp(16px, 5vw, 72px);
+    --ease: cubic-bezier(.22, 1, .36, 1);
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: clamp(46px, 7vw, 100px) var(--gutter) 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 500 1.18rem/1.48 var(--reading);
+}
+.container, footer { max-width: 70rem; margin-inline: auto; }
+.github-corner svg { z-index: 2; }
+#intro, .form {
+    border-top: 2px solid var(--ink);
+    padding-block: clamp(24px, 3.2vw, 48px);
+}
+#intro {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr);
+    gap: 1.15rem clamp(40px, 7vw, 112px);
+    align-items: start;
+}
+#intro > :not(h1) { grid-column: 2; }
+h1, h4 {
+    margin: 0;
+    font: 900 clamp(2.45rem, 5vw, 4.65rem)/.98 var(--display);
+    letter-spacing: -.045em;
+    text-wrap: balance;
+}
+#intro h1 {
+    grid-column: 1;
+    grid-row: 1 / span 5;
+    font-size: clamp(3.75rem, 7.3vw, 7.1rem);
+}
+#intro h1 span { display: block; color: var(--blue); }
+.field-mark {
+    display: grid;
+    place-items: center;
+    width: clamp(6rem, 12vw, 11rem);
+    aspect-ratio: 1;
+    margin-top: clamp(36px, 5vw, 80px);
+    color: var(--blue);
+}
+.field-mark::before, .field-mark::after, .field-mark i {
+    content: "";
+    grid-area: 1 / 1;
+    width: 40%;
+    height: 100%;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+}
+.field-mark::before { transform: rotate(60deg); }
+.field-mark::after { transform: rotate(-60deg); }
+p, ol { margin: 0; }
+#intro ol {
+    border-block: 1px solid var(--line);
+    padding: .85em 0 .85em 1.45em;
+}
+#intro li { padding-left: .35em; }
+#intro li + li { margin-top: .5em; }
+#intro li::marker { color: var(--blue); font-weight: 700; }
+#intro p br { display: block; content: ""; margin-top: .75em; }
+.button {
+    display: inline-flex;
+    width: fit-content;
+    vertical-align: middle;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    padding: .55rem 1.45rem;
+    border: 1px solid var(--blue);
+    border-radius: 3rem;
+    background: var(--blue);
+    color: white;
+    font: 700 1.05rem/1.2 var(--display);
+    cursor: pointer;
+}
+.button.back { background: transparent; color: var(--blue); margin-right: .65rem; }
+.button i { font-size: 0; }
+.button i::after {
+    content: "";
+    display: block;
+    width: .44rem;
+    height: .44rem;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+}
+.back i { order: -1; transform: rotate(180deg); }
+#print i { display: none; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+h1:focus, h4:focus { outline: 0; }
+
+.form { display: none; max-width: 46rem; margin: auto; }
+#result, .panels > div, .defaultcheck { display: none; }
+#getactiveform { position: relative; }
+.stageinput, .rate input:not(.defaultcheck) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    clip-path: inset(50%);
+}
+.stages {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+
+    margin-bottom: clamp(22px, 4vw, 44px);
+}
+.stages::before, .progress {
+    content: "";
+    position: absolute;
+    inset: 21px 22px auto;
+    height: 2px;
+    background: var(--line);
+}
+.stages::before { z-index: 0; }
+.stages label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--muted);
+    font: 700 1.1rem/1 var(--display);
+    cursor: pointer;
+    z-index: 1;
+}
+.progress { pointer-events: none; background: transparent; }
+.progress span {
+    display: block;
+    height: 100%;
+    background: var(--blue);
+    transform: scaleX(var(--progress, 0));
+    transform-origin: left;
+}
+#two:checked ~ .progress { --progress: .2; }
+#three:checked ~ .progress { --progress: .4; }
+#four:checked ~ .progress { --progress: .6; }
+#five:checked ~ .progress { --progress: .8; }
+#six:checked ~ .progress { --progress: 1; }
+#one:checked ~ .stages [for=one], #two:checked ~ .stages [for=two],
+#three:checked ~ .stages [for=three], #four:checked ~ .stages [for=four],
+#five:checked ~ .stages [for=five], #six:checked ~ .stages [for=six] {
+    background: var(--blue); border-color: var(--blue); color: white;
+}
+.stageinput:focus-visible ~ .stages label {
+    outline-offset: 2px;
+}
+#one:focus-visible ~ .stages [for=one], #two:focus-visible ~ .stages [for=two],
+#three:focus-visible ~ .stages [for=three], #four:focus-visible ~ .stages [for=four],
+#five:focus-visible ~ .stages [for=five], #six:focus-visible ~ .stages [for=six] {
+    outline: 3px solid var(--blue);
+}
+#one:checked ~ .panels [data-panel=one], #two:checked ~ .panels [data-panel=two],
+#three:checked ~ .panels [data-panel=three], #four:checked ~ .panels [data-panel=four],
+#five:checked ~ .panels [data-panel=five], #six:checked ~ .panels [data-panel=six] {
+    display: block;
+}
+.panels br { display: none; }
+.panels h4 { font-size: clamp(2.4rem, 5vw, 3.75rem); margin-bottom: .28em; }
+.panels h4 ~ p { color: var(--muted); }
+.indent { margin-top: 1.35rem; }
+.indent p {
+    padding-top: .9rem;
+    border-top: 1px solid var(--line);
+    font-weight: 700;
+}
+.rate {
+    position: relative;
+    display: flex;
+    /* Options run from ten to one in the markup. Match arrow keys to the visual scale. */
+    direction: rtl;
+    max-width: 29rem;
+    margin: .2rem 0 .65rem;
+}
+.rate label {
+    display: grid;
+    place-items: center;
+    flex: 1 1 0;
+    min-height: 44px;
+    cursor: pointer;
+}
+.rate label::before {
+    content: "";
+    width: clamp(12px, 2.5vw, 17px);
+    aspect-ratio: 1;
+    border: 1px solid #87979d;
+    border-radius: 50%;
+}
+.rate input:checked ~ label::before { background: var(--blue); border-color: var(--blue); }
+.rate input:checked + label::before { outline: 1px solid var(--blue); outline-offset: 3px; }
+.rate input:focus-visible + label { outline: 2px solid var(--blue); border-radius: 4px; }
+.indent .button { margin-top: .45rem; }
+#result h1 { font-size: clamp(2.5rem, 4.6vw, 3.8rem); margin-bottom: .45em; }
+.downloadInfo { margin-top: 1em; color: var(--muted); }
+#result > br { display: none; }
+#canvas { display: block; max-width: 100%; margin: 1.5rem auto; }
+#result sub { font: 600 .9rem/46px var(--display); color: var(--muted); }
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--line);
+    font: 500 .85rem/1.4 "Segoe UI", sans-serif;
+    color: var(--muted);
+}
+.started footer { max-width: 46rem; }
+footer > br { display: none; }
+.maxmade { color: inherit; text-decoration: none; text-align: right; }
+.maxmade img { box-sizing: content-box; filter: brightness(.52); }
+
+@media (max-width: 48rem) {
+    #intro { display: block; }
+    #intro h1 {
+        position: relative;
+        font-size: clamp(2.5rem, 7.3vw, 3.75rem);
+        margin: 0 0 1.35rem;
+        padding-right: 1.35em;
+    }
+    #intro h1 span { display: inline; }
+    .field-mark { position: absolute; right: 0; top: 0; margin: 0; width: 1em; }
+    #intro p, #intro ol { margin-bottom: 1em; }
+}
+@media (hover: hover) {
+    .button:hover { background: #104994; color: white; }
+    .stages label:hover { border-color: var(--blue); }
+    .rate label:hover::before, .rate label:hover ~ label::before { background: #84abe1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes arrive {
+        from { opacity: 0; transform: translateY(5px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    #intro, .panels > div, #result { animation: arrive 180ms var(--ease); }
+    .progress span { transition: transform 170ms var(--ease); }
+    .rate label::before, .button, .stages label { transition: background-color 110ms, transform 110ms; }
+    .button:active, .stages label:active { transform: scale(.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .github-corner:hover .octo-arm { animation: none; }
+}
