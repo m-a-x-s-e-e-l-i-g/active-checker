@@ -1,4 +1,35 @@
 $(document).ready(function() {
+    const form = document.getElementById("getactiveform");
+    const result = document.getElementById("result");
+    const canvas = document.getElementById("canvas");
+    let radar;
+
+    function fitChart(printing = false) {
+        const width = result.clientWidth;
+        radar.scale.pointLabelFontSize = width < 440 ? 12 : 16;
+        radar.scale.lineColor = printing ? radar.options.scaleLineColor : "#d1d9db";
+        radar.chart.aspectRatio = width < 440 ? 1.55 : 2;
+        radar.resize().render(true);
+    }
+
+    new ResizeObserver(function () {
+        if (radar && result.clientWidth !== radar.chart.width) fitChart();
+    }).observe(result);
+    window.addEventListener("beforeprint", function () {
+        if (!radar) return;
+        // The original printed chart uses a 600 × 300 drawing area.
+        result.style.width = "600px";
+        fitChart(true);
+        // Flatten the canvas to preserve the bitmap used by the original print view.
+        const ctx = radar.chart.ctx;
+        ctx.putImageData(ctx.getImageData(0, 0, canvas.width, canvas.height), 0, 0);
+    });
+    window.addEventListener("afterprint", function () {
+        if (!radar) return;
+        result.style.removeProperty("width");
+        fitChart();
+    });
+
     function showResult() {
         $("#getactiveform").hide();
         $("#result").show();
@@ -16,12 +47,11 @@ $(document).ready(function() {
             } ]
         };
 
-        const canvas = document.getElementById("canvas");
         canvas.setAttribute("aria-label", data.labels.map((label, i) =>
             label + ": " + data.datasets[0].data[i]
         ).join(", "));
 
-        const radar = new Chart(canvas.getContext("2d")).Radar(data, {
+        radar = new Chart(canvas.getContext("2d")).Radar(data, {
             pointLabelFontSize: 16,
             pointLabelFontColor: "#0a81ea",
             animation: false,
@@ -32,30 +62,7 @@ $(document).ready(function() {
             showTooltips: false
         });
 
-        const result = document.getElementById("result");
-        function fitChart(printing = false) {
-            const width = result.clientWidth;
-            radar.scale.pointLabelFontSize = width < 440 ? 12 : 16;
-            radar.scale.lineColor = printing ? radar.options.scaleLineColor : "#d1d9db";
-            radar.chart.aspectRatio = width < 440 ? 1.55 : 2;
-            radar.resize().render(true);
-        }
         fitChart();
-        new ResizeObserver(function () {
-            if (result.clientWidth !== radar.chart.width) fitChart();
-        }).observe(result);
-        window.addEventListener("beforeprint", function () {
-            // The original printed chart uses a 600 × 300 drawing area.
-            result.style.width = "600px";
-            fitChart(true);
-            // Flatten the canvas to preserve the bitmap used by the original print view.
-            const ctx = radar.chart.ctx;
-            ctx.putImageData(ctx.getImageData(0, 0, canvas.width, canvas.height), 0, 0);
-        });
-        window.addEventListener("afterprint", function () {
-            result.style.removeProperty("width");
-            fitChart();
-        });
         $("#result h1").trigger("focus");
         window.scrollTo(0, 0);
     }
@@ -76,5 +83,17 @@ $(document).ready(function() {
         focusPanel();
     });
     $("#finish").on("click", showResult);
+    $("#restart").on("click", function () {
+        radar.destroy();
+        radar = null;
+        canvas.removeAttribute("aria-label");
+        form.reset();
+        $("#result, .form").hide();
+        $(form).show();
+        document.body.classList.remove("started");
+        $("#intro").show();
+        $("#continue").trigger("focus");
+        window.scrollTo(0, 0);
+    });
     $("#print").on("click", function () { window.print(); });
 });

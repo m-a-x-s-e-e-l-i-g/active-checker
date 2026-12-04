@@ -42,24 +42,6 @@ h1, h4 {
     font-size: clamp(3.75rem, 7.3vw, 7.1rem);
 }
 #intro h1 span { display: block; color: var(--blue); }
-.field-mark {
-    display: grid;
-    place-items: center;
-    width: clamp(6rem, 12vw, 11rem);
-    aspect-ratio: 1;
-    margin-top: clamp(36px, 5vw, 80px);
-    color: var(--blue);
-}
-.field-mark::before, .field-mark::after, .field-mark i {
-    content: "";
-    grid-area: 1 / 1;
-    width: 40%;
-    height: 100%;
-    border: 1.5px solid currentColor;
-    border-radius: 50%;
-}
-.field-mark::before { transform: rotate(60deg); }
-.field-mark::after { transform: rotate(-60deg); }
 p, ol { margin: 0; }
 #intro ol {
     border-block: 1px solid var(--line);
@@ -211,7 +193,8 @@ h1:focus, h4:focus { outline: 0; }
 .downloadInfo { margin-top: 1em; color: var(--muted); }
 #result > br { display: none; }
 #canvas { display: block; max-width: 100%; margin: 1.5rem auto; }
-#result sub { font: 600 .9rem/46px var(--display); color: var(--muted); }
+#restart { margin: 0 0 0 .5rem; }
+#result sub { float: right; font: 600 .9rem/46px var(--display); color: var(--muted); }
 footer {
     display: flex;
     align-items: center;
@@ -230,14 +213,14 @@ footer > br { display: none; }
 @media (max-width: 48rem) {
     #intro { display: block; }
     #intro h1 {
-        position: relative;
         font-size: clamp(2.5rem, 7.3vw, 3.75rem);
         margin: 0 0 1.35rem;
-        padding-right: 1.35em;
     }
     #intro h1 span { display: inline; }
-    .field-mark { position: absolute; right: 0; top: 0; margin: 0; width: 1em; }
     #intro p, #intro ol { margin-bottom: 1em; }
+}
+@media (max-width: 30rem) {
+    #result sub { display: block; float: none; }
 }
 @media (hover: hover) {
     .button:hover { background: #104994; color: white; }

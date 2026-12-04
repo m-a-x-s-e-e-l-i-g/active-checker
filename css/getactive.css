@@ -312,7 +312,10 @@ footer p, footer a{
 }
 
 @media print {
-  #print {
+  #result sub {
+    float: right;
+  }
+  #print, #restart {
     display: none;
   }
   .downloadInfo {
